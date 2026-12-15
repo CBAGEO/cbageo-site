@@ -3,12 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CBAGEO | Agrimensura e Geoprocessamento em Cuiabá e Mato Grosso</title>
-  <meta name="description" content="CBAGEO — Agrimensura, Geoprocessamento, Georreferenciamento SIGEF/INCRA, Cadastro Ambiental Rural (CAR), Topografia e Regularização Fundiária em Cuiabá e em todo o Mato Grosso." />
-  <meta property="og:title" content="CBAGEO — Agrimensura e Geoprocessamento" />
-  <meta property="og:description" content="Precisão técnica territorial e segurança documental para imóveis rurais e urbanos em Cuiabá e em todo o Mato Grosso." />
-  <meta property="og:type" content="website" />
+  <title>CBAGEO | Agrimensura E Geoprocessamento</title>
+  <meta name="description" content="Engenharia de Agrimensura e Geoprocessamento em Cuiabá e todo o Mato Grosso. Georreferenciamento de imóveis rurais (SIGEF/INCRA), Cadastro Ambiental Rural (CAR), topografia planialtimétrica, aerofotogrametria com drone e regularização fundiária." />
+  <meta name="keywords" content="georreferenciamento Cuiabá, georreferenciamento Mato Grosso, SIGEF INCRA MT, Cadastro Ambiental Rural CAR Cuiabá, topografia Cuiabá, agrimensor Cuiabá, aerofotogrametria drone MT, desmembramento imóvel rural, retificação de área registro de imóveis, CBAGEO" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://cbageo.github.io/cbageo-site/" />
+
+  <!-- Geo-localização Regional (Cuiabá - MT) -->
+  <meta name="geo.region" content="BR-MT" />
+  <meta name="geo.placename" content="Cuiabá" />
+  <meta name="geo.position" content="-15.6014;-56.0979" />
+  <meta name="ICBM" content="-15.6014, -56.0979" />
+
+  <!-- Open Graph / Compartilhamento Social (WhatsApp, Instagram, LinkedIn) -->
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CBAGEO | Agrimensura E Geoprocessamento" />
+  <meta property="og:url" content="https://cbageo.github.io/cbageo-site/" />
+  <meta property="og:title" content="CBAGEO | Agrimensura E Geoprocessamento" />
+  <meta property="og:description" content="Agrimensura, Georreferenciamento e segurança documental em Cuiabá e Mato Grosso." />
+  <meta property="og:image" content="https://cbageo.github.io/cbageo-site/assets/Logotipo_CBAGEO_SemFundo-01.png" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CBAGEO | Agrimensura E Geoprocessamento" />
+  <meta name="twitter:description" content="Agrimensura, Georreferenciamento e segurança documental em Cuiabá e Mato Grosso." />
+  <meta name="twitter:image" content="https://cbageo.github.io/cbageo-site/assets/Logotipo_CBAGEO_SemFundo-01.png" />
 
   <!-- Favicon configurado para o símbolo isolado da CBAGEO -->
   <link rel="icon" type="image/png" href="assets/Logotipo_CBAGEO_SemFundo-09.png" />
@@ -271,7 +291,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 24px;
     }
 
     .nav-links a {
@@ -367,7 +387,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4.1vw, 3.2rem);
+      font-size: clamp(2.05rem, 3.95vw, 3.1rem);
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.025em;
@@ -914,7 +934,78 @@
     }
 
     /* ==========================================================================
-       10. CONTATO & SOLICITAÇÃO DE ORÇAMENTO
+       10. PERGUNTAS FREQUENTES (FAQ SEO & ORIENTAÇÃO RÁPIDA)
+       ========================================================================== */
+    .faq-section {
+      background-color: var(--color-bg-light);
+    }
+
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .faq-item[open] {
+      border-color: var(--color-accent);
+    }
+
+    .faq-item summary {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      background-color: rgba(122, 193, 67, 0.22);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+      background-color: var(--color-accent);
+    }
+
+    .faq-item p {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--color-border);
+      font-size: 0.94rem;
+      color: var(--color-text-secondary);
+    }
+
+    /* ==========================================================================
+       11. CONTATO & SOLICITAÇÃO DE ORÇAMENTO
        ========================================================================== */
     .contact-section {
       background-color: var(--color-primary-dark);
@@ -1085,7 +1176,7 @@
     }
 
     /* ==========================================================================
-       11. FOOTER & BOTÃO FLUTUANTE WHATSAPP
+       12. FOOTER & BOTÃO FLUTUANTE WHATSAPP
        ========================================================================== */
     .site-footer {
       background-color: #0E2915;
@@ -1170,7 +1261,7 @@
     }
 
     /* ==========================================================================
-       12. RESPONSIVIDADE (MOBILE-FIRST / BREAKPOINTS)
+       13. RESPONSIVIDADE (MOBILE-FIRST / BREAKPOINTS)
        ========================================================================== */
     @media (max-width: 1080px) {
       .nav-links {
@@ -1249,33 +1340,131 @@
         border-radius: 50%;
       }
     }
-</style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "CBAGEO — Agrimensura e Geoprocessamento",
-  "url": "https://cbageo.github.io/cbageo-site/",
-  "telephone": "+55-65-99233-3955",
-  "areaServed": [
-    {
-      "@type": "City",
-      "name": "Cuiabá"
-    },
-    {
-      "@type": "AdministrativeArea",
-      "name": "Mato Grosso"
-    }
-  ],
-  "serviceType": [
-    "Georreferenciamento de Imóveis Rurais (SIGEF/INCRA)",
-    "Cadastro Ambiental Rural (CAR)",
-    "Topografia",
-    "Aerofotogrametria com Drone",
-    "Regularização Fundiária"
-  ]
-}
-</script>
+  </style>
+
+  <!-- Dados Estruturados: Empresa, Catálogo de Serviços e Perguntas Frequentes (Rich Snippets) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://cbageo.github.io/cbageo-site/#organization",
+        "name": "CBAGEO | Agrimensura E Geoprocessamento",
+        "alternateName": "CBAGEO",
+        "url": "https://cbageo.github.io/cbageo-site/",
+        "logo": "https://cbageo.github.io/cbageo-site/assets/Logotipo_CBAGEO_SemFundo-01.png",
+        "image": "https://cbageo.github.io/cbageo-site/assets/Logotipo_CBAGEO_SemFundo-01.png",
+        "description": "Agrimensura, Georreferenciamento e segurança documental em Cuiabá e Mato Grosso. Georreferenciamento de imóveis rurais (INCRA/SIGEF), Cadastro Ambiental Rural (CAR), topografia planialtimétrica e aerofotogrametria com drone.",
+        "telephone": "+55-65-99233-3955",
+        "email": "contato.cbageo@gmail.com",
+        "priceRange": "$$",
+        "sameAs": [
+          "https://www.instagram.com/cba.geo/"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Cuiabá",
+          "addressRegion": "MT",
+          "addressCountry": "BR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -15.6014,
+          "longitude": -56.0979
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Cuiabá" },
+          { "@type": "City", "name": "Várzea Grande" },
+          { "@type": "City", "name": "Rondonópolis" },
+          { "@type": "City", "name": "Sinop" },
+          { "@type": "City", "name": "Sorriso" },
+          { "@type": "City", "name": "Lucas do Rio Verde" },
+          { "@type": "City", "name": "Primavera do Leste" },
+          { "@type": "City", "name": "Cáceres" },
+          { "@type": "City", "name": "Tangará da Serra" },
+          { "@type": "City", "name": "Barra do Garças" },
+          { "@type": "AdministrativeArea", "name": "Mato Grosso" }
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Serviços de Agrimensura e Geoprocessamento",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Georreferenciamento de Imóveis Rurais (INCRA/SIGEF)",
+                "description": "Levantamento geodésico GNSS RTK/PPP conforme Lei nº 10.267/2001, elaboração de planta, memorial descritivo e certificação junto ao SIGEF/INCRA."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Cadastro Ambiental Rural (CAR) e Regularização Ambiental",
+                "description": "Inscrição, análise, retificação e sobreposição vetorial no CAR/SIMCAR-MT para imóveis rurais."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Topografia Planialtimétrica e Locação de Obras",
+                "description": "Levantamentos topográficos cadastrais urbanos e rurais, curvas de nível, terraplenagem e implantação de marcos."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Aerofotogrametria com Drone",
+                "description": "Mapeamento aéreo de alta resolução com geração de ortomosaicos georreferenciados, Modelo Digital de Terreno (MDT) e Modelo Digital de Superfície (MDS)."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Desmembramento, Unificação e Retificação de Área",
+                "description": "Peças técnicas com emissão de ART (CREA-MT) para averbação e retificação administrativa ou judicial em Cartório de Registro de Imóveis."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Qual a diferença entre Escritura, Matrícula, Registro e Georreferenciamento?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Escritura Pública formaliza o acordo de compra e venda no Tabelionato; a Matrícula é a ficha individual do imóvel no Cartório de Registro de Imóveis; o Registro efetiva a transferência de propriedade na matrícula; e o Georreferenciamento (certificado no SIGEF/INCRA) define com precisão geodésica os limites reais da área para averbação na matrícula."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quando o georreferenciamento no SIGEF/INCRA é obrigatório?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O georreferenciamento certificado pelo INCRA/SIGEF é obrigatório para imóveis rurais em casos de desmembramento, parcelamento, remembramento, transferência de titularidade ou ações judiciais envolvendo o imóvel, conforme os prazos e critérios da Lei nº 10.267/2001."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A CBAGEO atende apenas em Cuiabá ou em todo o Mato Grosso?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A CBAGEO tem sede em Cuiabá-MT e realiza levantamentos de campo e processamento técnico em todo o estado de Mato Grosso, tanto para propriedades rurais quanto para empreendimentos urbanos, com responsabilidade técnica registrada no CREA-MT."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -1284,10 +1473,10 @@
        ======================================================================== -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#inicio" class="brand-logo-slot" aria-label="CBAGEO — Página Inicial">
+      <a href="#inicio" class="brand-logo-slot" aria-label="CBAGEO | Agrimensura E Geoprocessamento">
         <img
           src="assets/Logotipo_CBAGEO_SemFundo-01.png"
-          alt="CBAGEO — Agrimensura e Geoprocessamento"
+          alt="Logotipo CBAGEO — Agrimensura e Geoprocessamento em Cuiabá MT"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
         />
         <div class="logo-fallback" style="display: none;">
@@ -1305,6 +1494,7 @@
           <li><a href="#metodologia">Metodologia</a></li>
           <li><a href="#guia-documental">Guia Documental</a></li>
           <li><a href="#atuacao">Atuação MT</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
@@ -1342,10 +1532,10 @@
               Agrimensura • Geoprocessamento • Regularização Fundiária
             </div>
             <h1>
-              Precisão técnica territorial e <span>segurança documental</span> para o seu imóvel em Mato Grosso.
+              Agrimensura, Georreferenciamento e <span>segurança documental</span> em Cuiabá e Mato Grosso
             </h1>
             <p class="hero-subtitle">
-              Integramos levantamentos geodésicos de alta precisão, mapeamento aéreo e análise espacial às exigências cartoriais e ambientais para garantir conformidade plena em imóveis rurais e urbanos.
+              Integramos levantamentos geodésicos de alta precisão, mapeamento aéreo com drone e análise espacial às exigências cartoriais e ambientais (INCRA/SIGEF e CAR) para imóveis rurais e urbanos.
             </p>
             <div class="hero-cta-group">
               <a href="#contato" class="btn btn-primary">
@@ -1442,7 +1632,7 @@
           <span class="section-tag">Soluções em Engenharia e Geotecnologia</span>
           <h2>Serviços Técnicos Especializados</h2>
           <p>
-            Atuamos em todas as etapas do levantamento de campo, processamento cartográfico e instrução técnica para regularização imobiliária e ambiental.
+            Atuamos em todas as etapas do levantamento de campo, processamento cartográfico e instrução técnica para regularização imobiliária e ambiental em Cuiabá e Mato Grosso.
           </p>
         </div>
 
@@ -1763,7 +1953,7 @@
             </div>
 
             <!-- Limite oficial de Mato Grosso recortado a partir do arquivo PNG com contorno verde escuro -->
-            <div class="mt-map-stage" role="img" aria-label="Limite territorial do estado de Mato Grosso com destaque para a sede em Cuiabá">
+            <div class="mt-map-stage" role="img" aria-label="Mapa de atuação da CBAGEO em Cuiabá e em todo o estado de Mato Grosso">
               <div class="mt-outline-shadow">
                 <div class="mt-shape-mask"></div>
               </div>
@@ -1811,6 +2001,44 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PERGUNTAS FREQUENTES (FAQ — SINCRONIZADO COM SCHEMA.ORG)
+         ====================================================================== -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Dúvidas Comuns</span>
+          <h2>Perguntas Frequentes sobre Georreferenciamento e Regularização</h2>
+          <p>
+            Respostas objetivas sobre exigências cartoriais, certificação no SIGEF/INCRA e atendimento técnico em Mato Grosso.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Qual a diferença entre Escritura, Matrícula, Registro e Georreferenciamento?</summary>
+            <p>
+              A Escritura Pública formaliza o acordo de compra e venda no Tabelionato; a Matrícula é a ficha individual do imóvel no Cartório de Registro de Imóveis; o Registro efetiva a transferência de propriedade na matrícula; e o Georreferenciamento (certificado no SIGEF/INCRA) define com precisão geodésica os limites reais da área para averbação na matrícula.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Quando o georreferenciamento no SIGEF/INCRA é obrigatório?</summary>
+            <p>
+              O georreferenciamento certificado pelo INCRA/SIGEF é obrigatório para imóveis rurais em casos de desmembramento, parcelamento, remembramento, transferência de titularidade ou ações judiciais envolvendo o imóvel, conforme os prazos e critérios da Lei nº 10.267/2001.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>A CBAGEO atende apenas em Cuiabá ou em todo o Mato Grosso?</summary>
+            <p>
+              A CBAGEO tem sede em Cuiabá-MT e realiza levantamentos de campo e processamento técnico em todo o estado de Mato Grosso, tanto para propriedades rurais quanto para empreendimentos urbanos, com responsabilidade técnica registrada no CREA-MT.
+            </p>
+          </details>
         </div>
       </div>
     </section>
@@ -1948,7 +2176,7 @@
         <div class="footer-brand">
           <img
             src="assets/Logotipo_CBAGEO_SemFundo-04.png"
-            alt="CBAGEO — Agrimensura e Geoprocessamento"
+            alt="Logotipo CBAGEO — Agrimensura e Geoprocessamento em Mato Grosso"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
           />
           <strong style="display: none; font-size: 1.4rem; color: #FFFFFF; margin-bottom: 12px;">CBAGEO</strong>
@@ -1965,6 +2193,7 @@
             <li><a href="#metodologia">Metodologia</a></li>
             <li><a href="#guia-documental">Guia Documental</a></li>
             <li><a href="#atuacao">Atuação em MT</a></li>
+            <li><a href="#faq">Perguntas Frequentes</a></li>
             <li><a href="#contato">Solicitar Orçamento</a></li>
           </ul>
         </div>
