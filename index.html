@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBAGEO | Agrimensura e Geoprocessamento em Cuiabá e Mato Grosso</title>
+  <meta name="description" content="CBAGEO — Agrimensura, Geoprocessamento, Georreferenciamento SIGEF/INCRA, Cadastro Ambiental Rural (CAR), Topografia e Regularização Fundiária em Cuiabá e em todo o Mato Grosso." />
+  <meta property="og:title" content="CBAGEO — Agrimensura e Geoprocessamento" />
+  <meta property="og:description" content="Precisão técnica territorial e segurança documental para imóveis rurais e urbanos em Cuiabá e em todo o Mato Grosso." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon configurado para o símbolo isolado da CBAGEO -->
+  <link rel="icon" type="image/png" href="assets/Logotipo_CBAGEO_SemFundo-09.png" />
+
+  <!-- Tipografia Oficial: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & TOKENS OFICIAIS CBAGEO
+       ========================================================================== */
+    :root {
+      --color-primary-dark: #14381E;   /* Verde-floresta */
+      --color-accent: #7AC143;         /* Verde-limão */
+      --color-accent-hover: #68A836;   /* Verde-limão hover */
+      --color-bg-light: #F7F9F7;       /* Off-white */
+      --color-surface: #FFFFFF;        /* Branco puro para cards */
+      --color-text-secondary: #2B3A2F; /* Verde-grafite escuro para leitura */
+      --color-border: #DCE4DE;         /* Borda técnica suave */
+      --color-muted: #5A6B5E;          /* Texto auxiliar */
+
+      --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --container-max: 1180px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      --shadow-sm: 0 4px 14px rgba(20, 56, 30, 0.05);
+      --shadow-md: 0 12px 32px rgba(20, 56, 30, 0.09);
+      --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & ESTILOS BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--color-bg-light);
+      color: var(--color-text-secondary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 92px 0;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       3. COMPONENTES REUTILIZÁVEIS & TIPOGRAFIA
+       ========================================================================== */
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-primary-dark);
+      background-color: rgba(122, 193, 67, 0.16);
+      border: 1px solid rgba(122, 193, 67, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .section-tag::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+    }
+
+    .section-header {
+      max-width: 780px;
+      margin: 0 auto 54px;
+      text-align: center;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .section-header p {
+      font-size: 1.04rem;
+      color: var(--color-text-secondary);
+      opacity: 0.92;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-family);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: var(--color-primary-dark);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(122, 193, 67, 0.3);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+    }
+
+    .btn-outline-light:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: #FFFFFF;
+    }
+
+    .btn-dark {
+      background-color: var(--color-primary-dark);
+      color: #FFFFFF;
+      padding: 11px 20px;
+      font-size: 0.88rem;
+    }
+
+    .btn-dark:hover {
+      background-color: #1D4D2A;
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       4. HEADER & NAVEGAÇÃO
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(247, 249, 247, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--color-border);
+      transition: var(--transition);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 82px;
+      gap: 20px;
+    }
+
+    .brand-logo-slot {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-slot img {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .logo-fallback {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-fallback-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary-dark) 100%);
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .logo-fallback-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-fallback-text strong {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .logo-fallback-text span {
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: #3C8027;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      position: relative;
+      padding: 4px 0;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background-color: var(--color-accent);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--color-primary-dark);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      color: var(--color-primary-dark);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION (FUNDO VERDE-FLORESTA + CURVAS DE NÍVEL TOPOGRÁFICAS)
+       ========================================================================== */
+    .hero {
+      background-color: var(--color-primary-dark);
+      color: #FFFFFF;
+      padding: 92px 0 76px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-topography {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.07;
+      background-image: url("data:image/svg+xml,%3Csvg width='600' height='600' viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%237AC143' stroke-width='1.5'%3E%3Cpath d='M-50 120 C 90 40, 210 200, 350 110 C 470 30, 540 160, 660 90'/%3E%3Cpath d='M-50 175 C 100 95, 220 255, 360 165 C 480 85, 550 215, 660 145'/%3E%3Cpath d='M-50 230 C 110 150, 230 310, 370 220 C 490 140, 560 270, 660 200'/%3E%3Cpath d='M-50 285 C 120 205, 240 365, 380 275 C 500 195, 570 325, 660 255'/%3E%3Cpath d='M-50 340 C 130 260, 250 420, 390 330 C 510 250, 580 380, 660 310'/%3E%3Cpath d='M-50 395 C 140 315, 260 475, 400 385 C 520 305, 590 435, 660 365'/%3E%3Cpath d='M-50 450 C 150 370, 270 530, 410 440 C 530 360, 600 490, 660 420'/%3E%3Cellipse cx='440' cy='150' rx='110' ry='55' transform='rotate(-15 440 150)'/%3E%3Cellipse cx='440' cy='150' rx='70' ry='32' transform='rotate(-15 440 150)'/%3E%3Cellipse cx='160' cy='460' rx='130' ry='60' transform='rotate(12 160 460)'/%3E%3Cellipse cx='160' cy='460' rx='80' ry='34' transform='rotate(12 160 460)'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 600px 600px;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      background-color: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(122, 193, 67, 0.35);
+      padding: 7px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.1vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--color-accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1.06rem;
+      color: rgba(247, 249, 247, 0.88);
+      max-width: 620px;
+      margin-bottom: 34px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+
+    .hero-tech-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-tech-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-tech-card-header span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    .hero-tech-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-tech-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .hero-tech-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(122, 193, 67, 0.16);
+      color: var(--color-accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .hero-tech-item h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+
+    .hero-tech-item p {
+      font-size: 0.83rem;
+      color: rgba(247, 249, 247, 0.76);
+      line-height: 1.45;
+    }
+
+    .hero-pillars {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .pillar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .pillar-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. SEÇÃO DE SERVIÇOS TÉCNICOS
+       ========================================================================== */
+    .services-section {
+      background-color: var(--color-bg-light);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      grid-column: span 2;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-card:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+
+    .service-card:nth-child(5) {
+      grid-column: 4 / span 2;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-accent);
+    }
+
+    .service-audience {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #3C8027;
+      margin-bottom: 14px;
+    }
+
+    .service-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background-color: rgba(20, 56, 30, 0.06);
+      color: var(--color-primary-dark);
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      transition: var(--transition);
+    }
+
+    .service-card:hover .service-icon-box {
+      background-color: var(--color-primary-dark);
+      color: var(--color-accent);
+    }
+
+    .service-card h3 {
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .service-tag-norma {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--color-primary-dark);
+      background-color: var(--color-bg-light);
+      border: 1px solid var(--color-border);
+      padding: 5px 11px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    /* ==========================================================================
+       7. METODOLOGIA TÉCNICA EM ETAPAS & INSTRUMENTAÇÃO
+       ========================================================================== */
+    .workflow-section {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-bottom: 44px;
+    }
+
+    .workflow-card {
+      background-color: var(--color-bg-light);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+      transition: var(--transition);
+    }
+
+    .workflow-card:hover {
+      background-color: #FFFFFF;
+      border-color: var(--color-accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .workflow-num {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      background-color: var(--color-accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .workflow-card h3 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .workflow-card p {
+      font-size: 0.89rem;
+      color: var(--color-text-secondary);
+    }
+
+    .tech-stack-strip {
+      background-color: var(--color-bg-light);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .tech-stack-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tech-stack-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tech-pill {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-border);
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       8. SEÇÃO EDUCATIVA: ESCRITURA, MATRÍCULA, REGISTRO E GEORREFERENCIAMENTO
+       ========================================================================== */
+    .guide-section {
+      background-color: var(--color-bg-light);
+    }
+
+    .guide-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-bottom: 40px;
+    }
+
+    .guide-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .guide-card:hover {
+      border-color: var(--color-primary-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-card.highlight-geo {
+      background-color: #F2F8EE;
+      border: 1.5px solid var(--color-accent);
+    }
+
+    .guide-step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .step-number {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      background-color: var(--color-accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .guide-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .guide-card p {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .guide-note {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-primary-dark);
+      padding-top: 12px;
+      border-top: 1px dashed var(--color-border);
+    }
+
+    .guide-summary-box {
+      background-color: var(--color-primary-dark);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 28px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .guide-summary-content {
+      max-width: 720px;
+    }
+
+    .guide-summary-content strong {
+      display: block;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 6px;
+    }
+
+    .guide-summary-content p {
+      font-size: 0.93rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* ==========================================================================
+       9. ATUAÇÃO REGIONAL EM CUIABÁ E MATO GROSSO
+       ========================================================================== */
+    .coverage-section {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .coverage-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .coverage-content h2 {
+      font-size: clamp(1.85rem, 3vw, 2.45rem);
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .coverage-content > p {
+      font-size: 1.02rem;
+      margin-bottom: 28px;
+    }
+
+    .coverage-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .coverage-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-primary-dark);
+    }
+
+    .check-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+      color: var(--color-primary-dark);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .mt-visual-panel {
+      background-color: var(--color-bg-light);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .mt-visual-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Contêiner do mapa usando o recorte real de Mato Grosso + contorno verde escuro */
+    .mt-map-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 420 / 310;
+      margin: 6px 0 18px;
+      background-image: radial-gradient(circle, rgba(20, 56, 30, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .mt-outline-shadow {
+      position: absolute;
+      inset: 14px 28px;
+      filter: drop-shadow(0 0 1.8px #14381E) drop-shadow(0 0 1px #14381E);
+    }
+
+    .mt-shape-mask {
+      width: 100%;
+      height: 100%;
+      background-color: #E8F4E2;
+      -webkit-mask-image: url("assets/960px-Brazil_white_state_maps_-_Mato_Grosso.svg.png");
+      mask-image: url("assets/960px-Brazil_white_state_maps_-_Mato_Grosso.svg.png");
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      position: relative;
+    }
+
+    .mt-overlay-svg {
+      position: absolute;
+      inset: 14px 28px;
+      width: calc(100% - 56px);
+      height: calc(100% - 28px);
+      pointer-events: none;
+    }
+
+    .mt-visual-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .mt-stat {
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-border);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+    }
+
+    .mt-stat strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+    }
+
+    .mt-stat span {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+    }
+
+    /* ==========================================================================
+       10. CONTATO & SOLICITAÇÃO DE ORÇAMENTO
+       ========================================================================== */
+    .contact-section {
+      background-color: var(--color-primary-dark);
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 52px;
+      align-items: start;
+    }
+
+    .contact-info .section-tag {
+      color: var(--color-accent);
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: rgba(122, 193, 67, 0.35);
+    }
+
+    .contact-info h2 {
+      font-size: clamp(1.85rem, 3vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      color: #FFFFFF;
+    }
+
+    .contact-info > p {
+      color: rgba(247, 249, 247, 0.86);
+      margin-bottom: 30px;
+      font-size: 1rem;
+    }
+
+    .contact-channels {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .channel-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 15px 18px;
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+
+    .channel-card:hover {
+      background-color: rgba(255, 255, 255, 0.11);
+      border-color: var(--color-accent);
+      transform: translateX(4px);
+    }
+
+    .channel-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: var(--color-accent);
+      color: var(--color-primary-dark);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .channel-card strong {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .channel-card span {
+      font-size: 0.84rem;
+      color: rgba(247, 249, 247, 0.82);
+    }
+
+    .contact-form-card {
+      background-color: var(--color-surface);
+      color: var(--color-text-secondary);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .contact-form-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .contact-form-card > p {
+      font-size: 0.88rem;
+      color: var(--color-muted);
+      margin-bottom: 22px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--color-primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: var(--font-family);
+      font-size: 0.92rem;
+      color: var(--color-text-secondary);
+      background-color: var(--color-bg-light);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-primary-dark);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(122, 193, 67, 0.25);
+    }
+
+    textarea.form-control {
+      min-height: 94px;
+      resize: vertical;
+    }
+
+    .form-feedback {
+      display: none;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .form-feedback.error {
+      display: block;
+      background-color: #FDECEA;
+      color: #991B1B;
+      border: 1px solid #F5C2C7;
+    }
+
+    .form-feedback.success {
+      display: block;
+      background-color: #EAF7E4;
+      color: var(--color-primary-dark);
+      border: 1px solid var(--color-accent);
+    }
+
+    /* ==========================================================================
+       11. FOOTER & BOTÃO FLUTUANTE WHATSAPP
+       ========================================================================== */
+    .site-footer {
+      background-color: #0E2915;
+      color: rgba(247, 249, 247, 0.82);
+      padding: 56px 0 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1.15fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand img {
+      height: 52px;
+      width: auto;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      max-width: 360px;
+      color: rgba(247, 249, 247, 0.75);
+    }
+
+    .footer-col h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--color-accent);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: rgba(247, 249, 247, 0.65);
+    }
+
+    .floating-whatsapp {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--color-accent);
+      color: var(--color-primary-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+      border: 2px solid #FFFFFF;
+      transition: var(--transition);
+    }
+
+    .floating-whatsapp:hover {
+      background-color: var(--color-accent-hover);
+      transform: translateY(-3px);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVIDADE (MOBILE-FIRST / BREAKPOINTS)
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .nav-links {
+        gap: 16px;
+      }
+
+      .hero-grid,
+      .coverage-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .workflow-steps,
+      .guide-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .service-card,
+      .service-card:nth-child(4),
+      .service-card:nth-child(5) {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 72px 0;
+      }
+
+      .nav-links,
+      .header-actions .btn-dark {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background-color: var(--color-bg-light);
+        padding: 24px;
+        border-bottom: 1px solid var(--color-border);
+        box-shadow: var(--shadow-md);
+        gap: 18px;
+      }
+
+      .hero-pillars,
+      .workflow-steps,
+      .guide-steps,
+      .services-grid,
+      .form-row,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-form-card {
+        padding: 28px 20px;
+      }
+
+      .floating-whatsapp span {
+        display: none;
+      }
+
+      .floating-whatsapp {
+        padding: 14px;
+        border-radius: 50%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER FIXO COM LOGO OFICIAL CBAGEO (Logotipo_CBAGEO_SemFundo-01.png)
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-logo-slot" aria-label="CBAGEO — Página Inicial">
+        <img
+          src="assets/Logotipo_CBAGEO_SemFundo-01.png"
+          alt="CBAGEO — Agrimensura e Geoprocessamento"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="logo-fallback" style="display: none;">
+          <div class="logo-fallback-mark">GEO</div>
+          <div class="logo-fallback-text">
+            <strong>CBAGEO</strong>
+            <span>Agrimensura e Geoprocessamento</span>
+          </div>
+        </div>
+      </a>
+
+      <nav aria-label="Navegação Principal">
+        <ul class="nav-links" id="navMenu">
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#metodologia">Metodologia</a></li>
+          <li><a href="#guia-documental">Guia Documental</a></li>
+          <li><a href="#atuacao">Atuação MT</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contato" class="btn btn-dark">Solicitar Orçamento</a>
+        <button
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section class="hero" id="inicio">
+      <div class="hero-topography" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge">
+              Agrimensura • Geoprocessamento • Regularização Fundiária
+            </div>
+            <h1>
+              Precisão técnica territorial e <span>segurança documental</span> para o seu imóvel em Mato Grosso.
+            </h1>
+            <p class="hero-subtitle">
+              Integramos levantamentos geodésicos de alta precisão, mapeamento aéreo e análise espacial às exigências cartoriais e ambientais para garantir conformidade plena em imóveis rurais e urbanos.
+            </p>
+            <div class="hero-cta-group">
+              <a href="#contato" class="btn btn-primary">
+                Falar com Especialista Técnico
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#servicos" class="btn btn-outline-light">Conhecer Serviços</a>
+            </div>
+          </div>
+
+          <aside class="hero-tech-card" aria-label="Destaques de Engenharia e Geotecnologia">
+            <div class="hero-tech-card-header">
+              <span>Padrão Técnico CBAGEO</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7AC143" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"></circle>
+                <line x1="12" y1="2" x2="12" y2="6"></line>
+                <line x1="12" y1="18" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="6" y2="12"></line>
+                <line x1="18" y1="12" x2="22" y2="12"></line>
+              </svg>
+            </div>
+
+            <div class="hero-tech-list">
+              <div class="hero-tech-item">
+                <div class="hero-tech-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                    <path d="M2 17l10 5 10-5"></path>
+                    <path d="M2 12l10 5 10-5"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Certificação INCRA / SIGEF</h3>
+                  <p>Peças técnicas elaboradas em estrita observância à Lei nº 10.267/2001 e normas técnicas vigentes.</p>
+                </div>
+              </div>
+
+              <div class="hero-tech-item">
+                <div class="hero-tech-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Coordenadas Geodésicas Reais</h3>
+                  <p>Eliminação de sobreposições de divisas e divergências entre a realidade física e a matrícula.</p>
+                </div>
+              </div>
+
+              <div class="hero-tech-item">
+                <div class="hero-tech-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="9" y1="15" x2="15" y2="15"></line>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Regularidade Ambiental (CAR)</h3>
+                  <p>Diagnóstico espacial de APP, Reserva Legal e remanescentes para segurança produtiva e bancária.</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="hero-pillars">
+          <div class="pillar-item">
+            <span class="pillar-dot"></span>
+            Sede em Cuiabá-MT e atuação estadual
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-dot"></span>
+            Conformidade INCRA / SIGEF e CAR
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-dot"></span>
+            Tecnologia GNSS RTK e Aerofotogrametria
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO DE SERVIÇOS TÉCNICOS
+         ====================================================================== -->
+    <section class="services-section" id="servicos">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Soluções em Engenharia e Geotecnologia</span>
+          <h2>Serviços Técnicos Especializados</h2>
+          <p>
+            Atuamos em todas as etapas do levantamento de campo, processamento cartográfico e instrução técnica para regularização imobiliária e ambiental.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div>
+              <div class="service-audience">Imóveis Rurais • Produtores & Investidores</div>
+              <div class="service-icon-box" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+                  <line x1="9" y1="3" x2="9" y2="18"></line>
+                  <line x1="15" y1="6" x2="15" y2="21"></line>
+                </svg>
+              </div>
+              <h3>Georreferenciamento de Imóveis Rurais</h3>
+              <p>
+                Levantamento geodésico de precisão dos vértices limítrofes, elaboração de planta, memorial descritivo e submissão para certificação junto ao SIGEF/INCRA.
+              </p>
+            </div>
+            <span class="service-tag-norma">Lei nº 10.267/2001 • SIGEF</span>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-audience">Conformidade Ambiental • Propriedade Rural</div>
+              <div class="service-icon-box" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </div>
+              <h3>Cadastro Ambiental Rural (CAR)</h3>
+              <p>
+                Inscrição, retificação e análise espacial de perímetros, Áreas de Preservação Permanente (APP), Reserva Legal e áreas consolidadas para regularidade ambiental.
+              </p>
+            </div>
+            <span class="service-tag-norma">Regularidade Ambiental</span>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-audience">Urbano & Rural • Engenharia e Obras</div>
+              <div class="service-icon-box" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="8"></circle>
+                  <line x1="12" y1="2" x2="12" y2="6"></line>
+                  <line x1="12" y1="18" x2="12" y2="22"></line>
+                  <line x1="2" y1="12" x2="6" y2="12"></line>
+                  <line x1="18" y1="12" x2="22" y2="12"></line>
+                </svg>
+              </div>
+              <h3>Topografia Urbana e Rural</h3>
+              <p>
+                Levantamentos planialtimétricos cadastrais, locação de obras, demarcação de divisas, curvas de nível, terraplenagem e cálculo de volumes com rigor milimétrico.
+              </p>
+            </div>
+            <span class="service-tag-norma">Planialtimetria & Obras</span>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-audience">Mapeamento Aéreo • Projetos e Diagnósticos</div>
+              <div class="service-icon-box" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="6" height="6" rx="1"></rect>
+                  <path d="M4 4l5 5"></path>
+                  <path d="M20 4l-5 5"></path>
+                  <path d="M4 20l5-5"></path>
+                  <path d="M20 20l-5-5"></path>
+                  <circle cx="4" cy="4" r="2"></circle>
+                  <circle cx="20" cy="4" r="2"></circle>
+                  <circle cx="4" cy="20" r="2"></circle>
+                  <circle cx="20" cy="20" r="2"></circle>
+                </svg>
+              </div>
+              <h3>Aerofotogrametria com Drone</h3>
+              <p>
+                Mapeamento aéreo de alta resolução espacial, geração de ortomosaicos georreferenciados, Modelos Digitais de Terreno (MDT) e de Superfície (MDS).
+              </p>
+            </div>
+            <span class="service-tag-norma">Ortomosaicos & MDT</span>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-audience">Cartorial & Jurídico • Regularização</div>
+              <div class="service-icon-box" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <line x1="12" y1="3" x2="12" y2="21"></line>
+                  <line x1="3" y1="12" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <h3>Desmembramento e Retificação de Área</h3>
+              <p>
+                Elaboração de plantas e memoriais descritivos para parcelamento, unificação de áreas, usucapião e retificação administrativa de medidas junto ao Registro de Imóveis.
+              </p>
+            </div>
+            <span class="service-tag-norma">Peças Técnicas Cartoriais</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         METODOLOGIA TÉCNICA EM ETAPAS & INSTRUMENTAÇÃO
+         ====================================================================== -->
+    <section class="workflow-section" id="metodologia">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Como Executamos Cada Projeto</span>
+          <h2>Metodologia técnica do campo à entrega documental</h2>
+          <p>
+            Cada demanda segue um fluxo estruturado para garantir rastreabilidade espacial, aderência às normas vigentes e clareza em cada fase.
+          </p>
+        </div>
+
+        <div class="workflow-steps">
+          <article class="workflow-card">
+            <span class="workflow-num">ETAPA 01</span>
+            <h3>Diagnóstico Documental e Fundiário</h3>
+            <p>
+              Análise da matrícula, perímetros existentes, sobreposições cadastrais e definição do escopo técnico adequado ao objetivo do imóvel.
+            </p>
+          </article>
+
+          <article class="workflow-card">
+            <span class="workflow-num">ETAPA 02</span>
+            <h3>Levantamento Geodésico e Aéreo</h3>
+            <p>
+              Coleta de dados em campo com receptores GNSS RTK, estação total ou aerofotogrametria com drone, conforme a precisão exigida.
+            </p>
+          </article>
+
+          <article class="workflow-card">
+            <span class="workflow-num">ETAPA 03</span>
+            <h3>Processamento SIG / CAD e Peças</h3>
+            <p>
+              Ajuste de coordenadas, geração de plantas, memoriais descritivos, ortomosaicos, camadas SIG e arquivos compatíveis com órgãos e cartórios.
+            </p>
+          </article>
+
+          <article class="workflow-card">
+            <span class="workflow-num">ETAPA 04</span>
+            <h3>Validação Normativa e Entrega Técnica</h3>
+            <p>
+              Conferência técnica minuciosa frente às exigências normativas aplicáveis, com emissão de ART e apoio na tramitação do processo.
+            </p>
+          </article>
+        </div>
+
+        <div class="tech-stack-strip">
+          <span class="tech-stack-label">Instrumentação & Ambiente Técnico:</span>
+          <div class="tech-stack-badges">
+            <span class="tech-pill">GNSS RTK Geodésico</span>
+            <span class="tech-pill">Aerofotogrametria (Drone)</span>
+            <span class="tech-pill">Estação Total</span>
+            <span class="tech-pill">QGIS & ArcGIS</span>
+            <span class="tech-pill">AutoCAD Civil 3D</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO EDUCATIVA: ESCRITURA, MATRÍCULA, REGISTRO E GEORREFERENCIAMENTO
+         ====================================================================== -->
+    <section class="guide-section" id="guia-documental">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Orientação Técnica e Documental</span>
+          <h2>Escritura, Matrícula, Registro e Georreferenciamento: como cada etapa protege o seu patrimônio</h2>
+          <p>
+            Regularizar um imóvel exige alinhar a realidade física do terreno — suas medidas e coordenadas exatas — à cadeia documental cartorial. Entenda a função de cada instrumento:
+          </p>
+        </div>
+
+        <div class="guide-steps">
+          <article class="guide-card">
+            <div class="guide-step-top">
+              <span class="step-number">01</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14381E" stroke-width="1.75">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+            </div>
+            <h3>Escritura Pública</h3>
+            <p>
+              Documento lavrado em Cartório de Notas que formaliza juridicamente a vontade das partes em negócios como compra e venda, doação ou permuta.
+            </p>
+            <div class="guide-note">
+              Atenção: a escritura formaliza o negócio, mas sozinha não transfere a propriedade.
+            </div>
+          </article>
+
+          <article class="guide-card">
+            <div class="guide-step-top">
+              <span class="step-number">02</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14381E" stroke-width="1.75">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <h3>Matrícula do Imóvel</h3>
+            <p>
+              É a "identidade" individual do imóvel aberta no Cartório de Registro de Imóveis, reunindo sua localização, dimensões, confrontantes e todo o histórico de alterações.
+            </p>
+            <div class="guide-note">
+              Funciona como o prontuário único da área perante o Registro de Imóveis.
+            </div>
+          </article>
+
+          <article class="guide-card">
+            <div class="guide-step-top">
+              <span class="step-number">03</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14381E" stroke-width="1.75">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <h3>Registro Imobiliário</h3>
+            <p>
+              É o ato averbado na matrícula que efetivamente transfere a titularidade do bem ("quem não registra não é dono"), consolidando o direito real de propriedade.
+            </p>
+            <div class="guide-note">
+              Garante segurança jurídica contra terceiros e habilita o imóvel para crédito.
+            </div>
+          </article>
+
+          <article class="guide-card highlight-geo">
+            <div class="guide-step-top">
+              <span class="step-number">04 • BASE TÉCNICA</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14381E" stroke-width="1.75">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+                <line x1="12" y1="3" x2="12" y2="6"></line>
+                <line x1="12" y1="18" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>Georreferenciamento</h3>
+            <p>
+              Mapeamento preciso dos limites do terreno por coordenadas geográficas. Assegura que a descrição da matrícula corresponda fielmente ao perímetro físico no solo.
+            </p>
+            <div class="guide-note">
+              Previne sobreposições de divisas e destrava averbações e financiamentos rurais.
+            </div>
+          </article>
+        </div>
+
+        <div class="guide-summary-box">
+          <div class="guide-summary-content">
+            <strong>Por que a engenharia e o cartório precisam caminhar juntos?</strong>
+            <p>
+              Quando as medidas descritas na matrícula divergem da realidade medida em campo, o cartório exige retificação técnica antes de concluir registros, desmembramentos ou garantias bancárias. A CBAGEO entrega a base geodésica exata para essa conformidade.
+            </p>
+          </div>
+          <a href="#contato" class="btn btn-primary">Analisar Situação do Imóvel</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ATUAÇÃO REGIONAL EM CUIABÁ E MATO GROSSO
+         ====================================================================== -->
+    <section class="coverage-section" id="atuacao">
+      <div class="container">
+        <div class="coverage-grid">
+          <div class="coverage-content">
+            <span class="section-tag">Abrangência Operacional</span>
+            <h2>Base operacional em Cuiabá com atendimento em todo o Mato Grosso</h2>
+            <p>
+              Com estrutura técnica sediada na capital mato-grossense, atendemos produtores rurais, proprietários urbanos, escritórios de advocacia, construtoras e empreendimentos imobiliários em todas as regiões do estado.
+            </p>
+
+            <ul class="coverage-checklist">
+              <li>
+                <span class="check-badge" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                Responsabilidade técnica registrada junto ao CREA-MT com emissão de ART.
+              </li>
+              <li>
+                <span class="check-badge" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                Receptores GNSS RTK geodésicos, estações totais e drones calibrados.
+              </li>
+              <li>
+                <span class="check-badge" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                Integração completa entre ambiente SIG, CAD, bases oficiais e exigências cartoriais.
+              </li>
+              <li>
+                <span class="check-badge" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                Atendimento consultivo direto, com clareza sobre prazos, etapas e documentação necessária.
+              </li>
+            </ul>
+
+            <a href="#contato" class="btn btn-dark">Consultar Disponibilidade para seu Município</a>
+          </div>
+
+          <div class="mt-visual-panel">
+            <div class="mt-visual-header">
+              <span>Área de Atuação: Mato Grosso</span>
+            </div>
+
+            <!-- Limite oficial de Mato Grosso recortado a partir do arquivo PNG com contorno verde escuro -->
+            <div class="mt-map-stage" role="img" aria-label="Limite territorial do estado de Mato Grosso com destaque para a sede em Cuiabá">
+              <div class="mt-outline-shadow">
+                <div class="mt-shape-mask"></div>
+              </div>
+
+              <svg class="mt-overlay-svg" viewBox="0 0 420 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Curvas topográficas discretas internas -->
+                <path d="M 88 135 C 155 118, 225 152, 325 136" stroke="#7AC143" stroke-width="1.3" opacity="0.65" />
+                <path d="M 82 172 C 155 154, 230 186, 322 170" stroke="#7AC143" stroke-width="1.3" opacity="0.65" />
+                <path d="M 118 210 C 175 195, 235 222, 295 208" stroke="#7AC143" stroke-width="1.3" opacity="0.65" />
+
+                <!-- Vetores de alcance regional a partir de Cuiabá -->
+                <g stroke="#14381E" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.55">
+                  <line x1="186" y1="202" x2="128" y2="118" />
+                  <line x1="186" y1="202" x2="215" y2="124" />
+                  <line x1="186" y1="202" x2="312" y2="146" />
+                  <line x1="186" y1="202" x2="278" y2="226" />
+                  <line x1="186" y1="202" x2="108" y2="188" />
+                </g>
+
+                <!-- Pontos regionais -->
+                <circle cx="128" cy="118" r="3.8" fill="#14381E" />
+                <circle cx="215" cy="124" r="3.8" fill="#14381E" />
+                <circle cx="312" cy="146" r="3.8" fill="#14381E" />
+                <circle cx="278" cy="226" r="3.8" fill="#14381E" />
+                <circle cx="108" cy="188" r="3.8" fill="#14381E" />
+
+                <!-- Marco Principal: Sede Cuiabá -->
+                <circle cx="186" cy="202" r="13" fill="#7AC143" opacity="0.28" />
+                <circle cx="186" cy="202" r="6" fill="#7AC143" stroke="#14381E" stroke-width="2" />
+                <rect x="198" y="189" width="98" height="24" rx="5" fill="#14381E" />
+                <text x="247" y="205" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="10.2" font-weight="700" text-anchor="middle">
+                  SEDE CUIABÁ
+                </text>
+              </svg>
+            </div>
+
+            <div class="mt-visual-footer">
+              <div class="mt-stat">
+                <strong>Cuiabá & Região</strong>
+                <span>Atendimento urbano e rural</span>
+              </div>
+              <div class="mt-stat">
+                <strong>Interior de MT</strong>
+                <span>Equipes de campo mobilizáveis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO DE CONTATO & SOLICITAÇÃO DE ORÇAMENTO
+         ====================================================================== -->
+    <section class="contact-section" id="contato">
+      <div class="hero-topography" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <span class="section-tag">Atendimento Técnico</span>
+            <h2>Solicite uma avaliação ou proposta técnica para a sua área</h2>
+            <p>
+              Envie os dados básicos do seu imóvel ou projeto. Nossa equipe técnica analisa a demanda e retorna com orientação clara sobre o escopo necessário.
+            </p>
+
+            <div class="contact-channels">
+              <a
+                href="https://wa.me/5565992333955?text=Ol%C3%A1%2C%20CBAGEO!%20Gostaria%20de%20solicitar%20um%20atendimento%20t%C3%A9cnico."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="channel-card"
+              >
+                <div class="channel-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <strong>WhatsApp Comercial</strong>
+                  <span>+55 (65) 9.9233-3955</span>
+                </div>
+              </a>
+
+              <a
+                href="mailto:contato.cbageo@gmail.com"
+                class="channel-card"
+              >
+                <div class="channel-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <strong>E-mail Corporativo</strong>
+                  <span>contato.cbageo@gmail.com</span>
+                </div>
+              </a>
+
+              <a
+                href="https://instagram.com/cba.geo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="channel-card"
+              >
+                <div class="channel-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Instagram @cba.geo</strong>
+                  <span>Conteúdos técnicos sobre CAR, SIGEF e regularização</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <h3>Solicitar Proposta Técnica</h3>
+            <p>Preencha os campos abaixo para iniciar o atendimento pelo WhatsApp ou e-mail.</p>
+
+            <div id="formFeedback" class="form-feedback" role="alert"></div>
+
+            <form id="quoteForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nome">Nome completo *</label>
+                  <input type="text" id="nome" name="nome" class="form-control" placeholder="Seu nome" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="telefone">WhatsApp / Telefone *</label>
+                  <input type="tel" id="telefone" name="telefone" class="form-control" placeholder="(65) 99999-9999" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="municipio">Município do imóvel (MT) *</label>
+                  <input type="text" id="municipio" name="municipio" class="form-control" placeholder="Ex.: Cuiabá, Várzea Grande, Sinop..." required />
+                </div>
+
+                <div class="form-group">
+                  <label for="servico">Tipo de demanda *</label>
+                  <select id="servico" name="servico" class="form-control" required>
+                    <option value="">Selecione o serviço</option>
+                    <option value="Georreferenciamento de Imóveis Rurais (SIGEF/INCRA)">Georreferenciamento (SIGEF/INCRA)</option>
+                    <option value="Cadastro Ambiental Rural (CAR)">Cadastro Ambiental Rural (CAR)</option>
+                    <option value="Topografia Urbana e Rural">Topografia Urbana e Rural</option>
+                    <option value="Aerofotogrametria com Drone">Aerofotogrametria com Drone</option>
+                    <option value="Desmembramento e Retificação de Área">Desmembramento / Retificação de Área</option>
+                    <option value="Regularização Fundiária / Dúvida Documental">Regularização / Dúvida Documental</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="mensagem">Breve descrição da área ou necessidade</label>
+                <textarea id="mensagem" name="mensagem" class="form-control" placeholder="Informe se é área rural ou urbana, tamanho aproximado (hectares ou m²) e o objetivo do serviço..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Enviar Solicitação pelo WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER COM LOGO BRANCA OFICIAL (Logotipo_CBAGEO_SemFundo-04.png)
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img
+            src="assets/Logotipo_CBAGEO_SemFundo-04.png"
+            alt="CBAGEO — Agrimensura e Geoprocessamento"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <strong style="display: none; font-size: 1.4rem; color: #FFFFFF; margin-bottom: 12px;">CBAGEO</strong>
+          <p>
+            Agrimensura, Geoprocessamento e Regularização Fundiária com precisão técnica e conformidade documental em Cuiabá e em todo o estado de Mato Grosso.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#servicos">Serviços Técnicos</a></li>
+            <li><a href="#metodologia">Metodologia</a></li>
+            <li><a href="#guia-documental">Guia Documental</a></li>
+            <li><a href="#atuacao">Atuação em MT</a></li>
+            <li><a href="#contato">Solicitar Orçamento</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contato & Localização</h4>
+          <ul>
+            <li>Cuiabá — Mato Grosso, Brasil</li>
+            <li>Atendimento em todo o estado de MT</li>
+            <li><a href="https://wa.me/5565992333955" target="_blank" rel="noopener noreferrer">WhatsApp: +55 (65) 9.9233-3955</a></li>
+            <li><a href="mailto:contato.cbageo@gmail.com">contato.cbageo@gmail.com</a></li>
+            <li><a href="https://instagram.com/cba.geo" target="_blank" rel="noopener noreferrer">Instagram: @cba.geo</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> CBAGEO — Agrimensura e Geoprocessamento. Todos os direitos reservados.</span>
+        <span>Responsabilidade Técnica • CREA-MT</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante WhatsApp -->
+  <a
+    href="https://wa.me/5565992333955?text=Ol%C3%A1%2C%20CBAGEO!%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20t%C3%A9cnica."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-whatsapp"
+    aria-label="Falar com a CBAGEO no WhatsApp"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- ========================================================================
+       JAVASCRIPT VANILLA (MENU MOBILE, SCROLL SPY E VALIDAÇÃO DE FORMULÁRIO)
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const navMenu = document.getElementById('navMenu');
+
+      if (mobileBtn && navMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const isOpen = navMenu.classList.toggle('open');
+          mobileBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            navMenu.classList.remove('open');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-links a');
+
+      window.addEventListener('scroll', () => {
+        const scrollPos = window.scrollY + 140;
+        sections.forEach(sec => {
+          const top = sec.offsetTop;
+          const height = sec.offsetHeight;
+          const id = sec.getAttribute('id');
+
+          if (scrollPos >= top && scrollPos < top + height) {
+            navLinks.forEach(link => {
+              link.classList.remove('active');
+              if (link.getAttribute('href') === `#${id}`) {
+                link.classList.add('active');
+              }
+            });
+          }
+        });
+      }, { passive: true });
+
+      const quoteForm = document.getElementById('quoteForm');
+      const feedbackEl = document.getElementById('formFeedback');
+
+      if (quoteForm && feedbackEl) {
+        quoteForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const nome = document.getElementById('nome').value.trim();
+          const telefone = document.getElementById('telefone').value.trim();
+          const municipio = document.getElementById('municipio').value.trim();
+          const servico = document.getElementById('servico').value.trim();
+          const mensagem = document.getElementById('mensagem').value.trim();
+
+          if (!nome || !telefone || !municipio || !servico) {
+            feedbackEl.className = 'form-feedback error';
+            feedbackEl.textContent = 'Por favor, preencha os campos obrigatórios (Nome, WhatsApp, Município e Tipo de demanda).';
+            return;
+          }
+
+          feedbackEl.className = 'form-feedback success';
+          feedbackEl.innerHTML = `Mensagem preparada para <strong>${nome}</strong>! Abrindo o WhatsApp da CBAGEO para <strong>${municipio}</strong>...`;
+
+          const whatsappNumber = '5565992333955';
+          const textoWhatsApp = encodeURIComponent(
+            `Olá, CBAGEO! Gostaria de solicitar uma proposta técnica.\n\n` +
+            `*Nome:* ${nome}\n` +
+            `*Telefone/WhatsApp:* ${telefone}\n` +
+            `*Município (MT):* ${municipio}\n` +
+            `*Serviço:* ${servico}\n` +
+            (mensagem ? `*Detalhes:* ${mensagem}` : '')
+          );
+
+          window.open(`https://wa.me/${whatsappNumber}?text=${textoWhatsApp}`, '_blank', 'noopener,noreferrer');
+          quoteForm.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
